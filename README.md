@@ -28,6 +28,10 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\quicksta
 
 This command migrates the dedicated fixture database, ingests the [six cases](fixtures/reconciliation_cases/december_2025/README.md), runs dbt and verifies every obligation and total against the manual answers. It checks prior snapshots for changes and runs the [interview query](dbt/analyses/interview_reconciliation.sql), [A trace](dbt/analyses/trace_a.sql) and [B, D and E audit](dbt/analyses/audit_bde.sql). Use those SQL files directly in a PostgreSQL client connected to `billing_test`.
 
+## What changed?
+
+The snapshots command also verifies the [change report](docs/what_changed.md). Run the [summary](dbt/analyses/what_changed.sql), [obligation explanations](dbt/analyses/change_explanations.sql) and [settlement drill-through](dbt/analyses/change_drillthrough.sql) in billing_test.
+
 ## Development data
 
 From a PowerShell session that allows local scripts, run these commands. The dev action imports the local environment and migrates only `billing_dev`. Use a fresh output path and a dedicated development database per synthetic population. The generator reuses business IDs across runs.

@@ -233,3 +233,99 @@ def test_outstanding_at_grace_boundary(db, cutoff, hours, expected):
     # E settles at 13:00 on December 2, after the 24-hour boundary.
     assert not db.execute("""select 1 from fct_obligation_reconciliation
         where outstanding_paise=0 and primary_reason='collection_risk'""").fetchall()
+
+def change_inputs(db):
+    # Three retained snapshots. The dates do not depend on the December fixture.
+    db.execute("""
+        create temp table int_snapshot_feeds as
+        select * from (values
+            ('2026-01-04Z'::timestamptz,'2026-01-04Z'::timestamptz,true),
+            ('2026-01-04Z','2026-01-07Z',true),
+            ('2026-01-07Z','2026-01-07Z',true)
+        ) v(cutoff_at,known_at,complete);
+        create temp table fct_obligation_reconciliation as
+        select cutoff_at,known_at,'existing'::text obligation_id,'subscription_1'::text subscription_id,
+               10000 expected_paise,10000 net_cash_paise,10000 agreed_price_paise,
+               1 plan_price_version_id,'term_1'::text contract_event_id,null::text discount_id,
+               null::text credit_ids,0 discount_paise,0 approved_credit_paise,
+               date '2026-01-01' renewal,timestamp '2026-01-01' anchor,'test'::text run_id,
+               'invoice_event'::text invoice_source_event_ids,10000 billed_paise
+        from int_snapshot_feeds;
+        create temp table int_cash_ledger as
+        select cutoff_at,known_at,'existing'::text obligation_id,'provider'::text provider_name,
+               'settled'::text event_type,'settlement_1'::text transaction_id,
+               'settlement_1'::text provider_settlement_id,'event_1'::text source_event_id,
+               '2026-01-01Z'::timestamptz occurred_at,'2026-01-02Z'::timestamptz received_at,
+               10000 source_cash_paise,1 seq,1 payment_event_id,null::int charge_id,
+               null::text exclusion_reason
+        from int_snapshot_feeds
+    """)
+
+
+def render_changes(db):
+    for model in ("int_change_windows", "int_change_population", "int_change_cash",
+                  "obligation_changes", "what_changed"):
+        render(db,model)
+
+
+def test_new_subscription_and_partial_refund(db):
+    change_inputs(db)
+    db.execute("""
+        insert into fct_obligation_reconciliation
+        select cutoff_at,known_at,'new','subscription_2',8000,0,8000,2,'term_2',null,null,
+               0,0,'2026-01-06','2026-01-06','test','invoice_new',8000
+        from int_snapshot_feeds where cutoff_at='2026-01-07Z';
+        insert into int_cash_ledger
+        select cutoff_at,known_at,'existing','provider','refunded','refund_1',null,'event_2',
+               '2026-01-05Z','2026-01-06Z',-2500,1,2,1,null
+        from int_snapshot_feeds where cutoff_at='2026-01-07Z';
+        update pg_temp.fct_obligation_reconciliation set net_cash_paise=7500
+        where obligation_id='existing' and cutoff_at='2026-01-07Z'
+    """)
+    render_changes(db)
+    assert db.execute("""select population,entered,new_accrual,refund,gap_reduction,
+                         unexplained_e,unexplained_p from what_changed
+                         where phase='movement' order by population""").fetchall()==[
+        ("original_population",0,0,-2500,-2500,0,0),
+        ("whole_book",1,-8000,-2500,-10500,0,0)]
+    assert db.execute("""select settlement_id,included_s0,included_s1,included_s2
+                         from int_change_cash where event_type='refunded'""").fetchone()==(
+        "settlement_1",False,False,True)
+
+
+def test_corrected_term_exit_and_residual(db):
+    change_inputs(db)
+    db.execute("""
+        update pg_temp.fct_obligation_reconciliation
+           set agreed_price_paise=9000,expected_paise=9000,plan_price_version_id=2
+         where known_at='2026-01-07Z';
+        insert into fct_obligation_reconciliation
+        select cutoff_at,known_at,'exited','subscription_2',6000,0,6000,3,'term_3',null,null,
+               0,0,'2026-01-01','2026-01-01','test','invoice_old',6000
+        from int_snapshot_feeds where cutoff_at='2026-01-04Z';
+        update pg_temp.fct_obligation_reconciliation set net_cash_paise=10100
+        where cutoff_at='2026-01-07Z'
+    """)
+    render_changes(db)
+    assert db.execute("""select phase,corrected_term,exited_contract,unexplained_p,gap_reduction
+                         from what_changed where population='original_population'
+                         order by phase desc""").fetchall()==[
+        ("revision",1000,0,0,1000),("movement",0,6000,100,6100)]
+    assert db.execute("""select explanation_status from obligation_changes
+                         where phase='movement' and obligation_id='existing'""").fetchone()==("unexplained",)
+
+
+def test_unchanged_window(db):
+    change_inputs(db)
+    render_changes(db)
+    assert db.execute("""select count(*) from what_changed
+                         where gap_reduction=0 and delta_e=0 and delta_p=0 and unexplained_rows=0
+                         and late_settlement=0 and later_payment=0 and refund=0""").fetchone()==(4,)
+
+def test_unknown_price_is_not_zero_change(db):
+    change_inputs(db)
+    db.execute("""update pg_temp.fct_obligation_reconciliation
+                  set expected_paise=null where known_at='2026-01-04Z'""")
+    render_changes(db)
+    assert db.execute("""select unknown_contracts,gap_before,gap_reduction from what_changed
+                         where phase='revision' and population='whole_book'""").fetchone()==(1,None,None)

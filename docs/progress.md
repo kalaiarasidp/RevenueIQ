@@ -1,7 +1,5 @@
 # Local progress
 
-All prompts through the reconciliation mart were reviewed. Native PostgreSQL, the three dbt fixture builds and 27 Python checks passed. See [audit](audit.md) for evidence and limits.
+The [What changed? report](what_changed.md) is complete. Both views reconciled ₹1,900 → ₹900 → ₹300. A explains ₹1,000 of late information and C explains ₹600 of later cash. The native PostgreSQL smoke suite passed 31 tests. The fixture build passed 27 dbt checks across 18 models.
 
-The owner confirmed configurable 48-hour grace, inclusive overdue and issue-specific feed holds. [Metrics](metrics.md) records the rationale. No review-policy decisions remain open.
-
-Next, await the next numbered task. Docker runtime and warehouse scale testing remain open verification items.
+Next, await the next numbered task. No new policy decisions are open. The previous [audit](audit.md) records Docker and scale limitations.

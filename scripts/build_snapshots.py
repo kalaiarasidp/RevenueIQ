@@ -56,7 +56,15 @@ def main():
                 raise ValueError("A prior snapshot changed")
             before = after
         check_fixture(conn)
-        for name in ("audit_bde", "trace_a", "interview_reconciliation"):
+        changes = conn.execute("""select population,phase,gap_before,gap_after,late_settlement,later_payment
+            from analytics.what_changed where t0=%s and t1=%s order by population,phase desc""",
+            ("2025-12-04T00:00:00Z","2025-12-07T00:00:00Z")).fetchall()
+        for scope in ("original_population", "whole_book"):
+            transitions = [row[1:] for row in changes if row[0] == scope]
+            if transitions != [("revision",190000,90000,100000,0),("movement",90000,30000,0,60000)]:
+                raise ValueError((scope,transitions))
+            print(scope, "INR 1900 -> 900 -> 300 (1000 late, 600 later cash)")
+        for name in ("what_changed", "change_explanations", "change_drillthrough", "audit_bde", "trace_a", "interview_reconciliation"):
             query = (PROJECT / "analyses" / (name + ".sql")).read_text()
             print(name, len(conn.execute(query).fetchall()), "rows")
 
