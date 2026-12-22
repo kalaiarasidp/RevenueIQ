@@ -1,0 +1,3 @@
+discount_id,subscription_id,amount_paise,approved,valid_from,valid_to,source_event_id,event_type,occurred_at,received_at,ingestion_batch_id
+discount_B_expired,subscription_B,10000,true,2025-11-01,2025-12-01,discount_B_v1,discount_terms_received,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_discounts_20251201
+discount_E_valid,subscription_E,10000,true,2025-12-01,2026-01-01,discount_E_v1,discount_terms_received,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_discounts_20251201

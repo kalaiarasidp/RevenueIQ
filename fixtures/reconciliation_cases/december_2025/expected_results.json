@@ -1,0 +1,58 @@
+{
+  "currency": "INR",
+  "unit": "paise",
+  "independent_manual_expectation": true,
+  "snapshots": [
+    {
+      "name": "dec_04_as_known_dec_04",
+      "cutoff_at": "2025-12-04T00:00:00Z",
+      "knowledge_at": "2025-12-04T00:00:00Z",
+      "payment_feed_status": "incomplete",
+      "payment_event_watermark": "2025-12-01T00:00:00Z",
+      "provisional": true,
+      "cases": {
+        "obligation_A": {"E": 100000, "B": 100000, "P": 0, "U": 0, "V": 0, "O": 100000, "X": 0, "identity_lhs": 100000, "identity_rhs": 100000, "identity_residual": 0},
+        "obligation_B": {"E": 80000, "B": 70000, "P": 70000, "U": 10000, "V": 0, "O": 0, "X": 0, "identity_lhs": 10000, "identity_rhs": 10000, "identity_residual": 0},
+        "obligation_C": {"E": 60000, "B": 60000, "P": 0, "U": 0, "V": 0, "O": 60000, "X": 0, "identity_lhs": 60000, "identity_rhs": 60000, "identity_residual": 0},
+        "obligation_D": {"E": 50000, "B": 0, "P": 0, "U": 50000, "V": 0, "O": 0, "X": 0, "identity_lhs": 50000, "identity_rhs": 50000, "identity_residual": 0},
+        "obligation_E": {"E": 40000, "B": 40000, "P": 40000, "U": 0, "V": 0, "O": 0, "X": 0, "identity_lhs": 0, "identity_rhs": 0, "identity_residual": 0},
+        "obligation_F": {"E": 30000, "B": 30000, "P": 60000, "U": 0, "V": 0, "O": 0, "X": 30000, "identity_lhs": -30000, "identity_rhs": -30000, "identity_residual": 0}
+      },
+      "totals": {"E": 360000, "B": 300000, "P": 170000, "U": 60000, "V": 0, "O": 160000, "X": 30000, "identity_lhs": 190000, "identity_rhs": 190000, "identity_residual": 0}
+    },
+    {
+      "name": "dec_04_restated_with_dec_07_knowledge",
+      "cutoff_at": "2025-12-04T00:00:00Z",
+      "knowledge_at": "2025-12-07T00:00:00Z",
+      "payment_feed_status": "complete",
+      "payment_event_watermark": "2025-12-07T00:00:00Z",
+      "provisional": false,
+      "cases": {
+        "obligation_A": {"E": 100000, "B": 100000, "P": 100000, "U": 0, "V": 0, "O": 0, "X": 0, "identity_lhs": 0, "identity_rhs": 0, "identity_residual": 0},
+        "obligation_B": {"E": 80000, "B": 70000, "P": 70000, "U": 10000, "V": 0, "O": 0, "X": 0, "identity_lhs": 10000, "identity_rhs": 10000, "identity_residual": 0},
+        "obligation_C": {"E": 60000, "B": 60000, "P": 0, "U": 0, "V": 0, "O": 60000, "X": 0, "identity_lhs": 60000, "identity_rhs": 60000, "identity_residual": 0},
+        "obligation_D": {"E": 50000, "B": 0, "P": 0, "U": 50000, "V": 0, "O": 0, "X": 0, "identity_lhs": 50000, "identity_rhs": 50000, "identity_residual": 0},
+        "obligation_E": {"E": 40000, "B": 40000, "P": 40000, "U": 0, "V": 0, "O": 0, "X": 0, "identity_lhs": 0, "identity_rhs": 0, "identity_residual": 0},
+        "obligation_F": {"E": 30000, "B": 30000, "P": 60000, "U": 0, "V": 0, "O": 0, "X": 30000, "identity_lhs": -30000, "identity_rhs": -30000, "identity_residual": 0}
+      },
+      "totals": {"E": 360000, "B": 300000, "P": 270000, "U": 60000, "V": 0, "O": 60000, "X": 30000, "identity_lhs": 90000, "identity_rhs": 90000, "identity_residual": 0}
+    },
+    {
+      "name": "dec_07_as_known_dec_07",
+      "cutoff_at": "2025-12-07T00:00:00Z",
+      "knowledge_at": "2025-12-07T00:00:00Z",
+      "payment_feed_status": "complete",
+      "payment_event_watermark": "2025-12-07T00:00:00Z",
+      "provisional": false,
+      "cases": {
+        "obligation_A": {"E": 100000, "B": 100000, "P": 100000, "U": 0, "V": 0, "O": 0, "X": 0, "identity_lhs": 0, "identity_rhs": 0, "identity_residual": 0},
+        "obligation_B": {"E": 80000, "B": 70000, "P": 70000, "U": 10000, "V": 0, "O": 0, "X": 0, "identity_lhs": 10000, "identity_rhs": 10000, "identity_residual": 0},
+        "obligation_C": {"E": 60000, "B": 60000, "P": 60000, "U": 0, "V": 0, "O": 0, "X": 0, "identity_lhs": 0, "identity_rhs": 0, "identity_residual": 0},
+        "obligation_D": {"E": 50000, "B": 0, "P": 0, "U": 50000, "V": 0, "O": 0, "X": 0, "identity_lhs": 50000, "identity_rhs": 50000, "identity_residual": 0},
+        "obligation_E": {"E": 40000, "B": 40000, "P": 40000, "U": 0, "V": 0, "O": 0, "X": 0, "identity_lhs": 0, "identity_rhs": 0, "identity_residual": 0},
+        "obligation_F": {"E": 30000, "B": 30000, "P": 60000, "U": 0, "V": 0, "O": 0, "X": 30000, "identity_lhs": -30000, "identity_rhs": -30000, "identity_residual": 0}
+      },
+      "totals": {"E": 360000, "B": 300000, "P": 330000, "U": 60000, "V": 0, "O": 0, "X": 30000, "identity_lhs": 30000, "identity_rhs": 30000, "identity_residual": 0}
+    }
+  ]
+}

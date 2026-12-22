@@ -1,0 +1,11 @@
+provider_name,raw_delivery_id,source_event_id,event_type,occurred_at,received_at,ingestion_batch_id,provider_settlement_id,invoice_id,amount_paise,currency
+synthetic_gateway,delivery_A_fail_1,event_A_fail_1,failed,2025-12-02T08:00:00Z,2025-12-02T08:01:00Z,batch_payments_early,,invoice_A,100000,INR
+synthetic_gateway,delivery_A_fail_2,event_A_fail_2,failed,2025-12-02T09:00:00Z,2025-12-02T09:02:00Z,batch_payments_early,,invoice_A,100000,INR
+synthetic_gateway,delivery_A_settled_first,event_A_settled,settled,2025-12-02T10:00:00Z,2025-12-05T09:00:00Z,batch_payments_late,settlement_A_1,invoice_A,100000,INR
+synthetic_gateway,delivery_A_settled_redelivery,event_A_settled,settled,2025-12-02T10:00:00Z,2025-12-05T09:02:00Z,batch_payments_late,settlement_A_1,invoice_A,100000,INR
+synthetic_gateway,delivery_B_settled,event_B_settled,settled,2025-12-02T11:00:00Z,2025-12-03T09:00:00Z,batch_payments_early,settlement_B_1,invoice_B,70000,INR
+synthetic_gateway,delivery_C_fail,event_C_fail,failed,2025-12-02T12:00:00Z,2025-12-03T09:05:00Z,batch_payments_early,,invoice_C,60000,INR
+synthetic_gateway,delivery_C_settled,event_C_settled,settled,2025-12-06T10:00:00Z,2025-12-06T10:01:00Z,batch_payments_late,settlement_C_1,invoice_C,60000,INR
+synthetic_gateway,delivery_E_settled,event_E_settled,settled,2025-12-02T13:00:00Z,2025-12-03T09:10:00Z,batch_payments_early,settlement_E_1,invoice_E,40000,INR
+synthetic_gateway,delivery_F_settled_1,event_F_settled_1,settled,2025-12-02T14:00:00Z,2025-12-03T09:15:00Z,batch_payments_early,settlement_F_1,invoice_F,30000,INR
+synthetic_gateway,delivery_F_settled_2,event_F_settled_2,settled,2025-12-02T14:05:00Z,2025-12-03T09:20:00Z,batch_payments_early,settlement_F_2,invoice_F,30000,INR

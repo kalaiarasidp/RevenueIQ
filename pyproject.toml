@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revenueiq"
+version = "0.2.0"
+requires-python = ">=3.11"
+
+[project.scripts]
+revenueiq-ingest = "revenueiq.ingest:main"
+revenueiq-generate = "revenueiq.generate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]

@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: fct_obligation_reconciliation
+    columns:
+      - name: obligation_id
+        tests: [not_null]
+      - name: cutoff_at
+        tests: [not_null]
+      - name: known_at
+        tests: [not_null]
+      - name: primary_reason
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['contract_evidence_exception', 'unbilled_amount', 'overbilling', 'not_yet_due','within_grace', 'collection_risk', 'excess_cash', 'reconciled','negative_balance','cash_exception','missing_invoice']
+      - name: settlement_ids
+        tests: [not_null]
+      - name: invoice_source_id
+        tests:
+          - relationships:
+              arguments:
+                to: source('billing', 'invoices')
+                field: invoice_id
+              config:
+                where: invoice_source_id is not null
+  - name: fct_unmatched_cash
+    columns:
+      - name: source_event_id
+        tests: [not_null]
+      - name: exclusion_reason
+        tests:
+          - not_null

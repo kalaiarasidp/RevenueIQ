@@ -1,0 +1,11 @@
+source_name,checkpoint_at,event_watermark,received_watermark,feed_status,details,received_at
+subscription_terms,2025-12-04T00:00:00Z,2025-12-04T00:00:00Z,2025-12-04T00:00:00Z,complete,Terms available and complete through report cutoff,2025-12-04T00:00:00Z
+obligations,2025-12-04T00:00:00Z,2025-12-04T00:00:00Z,2025-12-04T00:00:00Z,complete,Schedule complete through report cutoff,2025-12-04T00:00:00Z
+discounts,2025-12-04T00:00:00Z,2025-12-04T00:00:00Z,2025-12-04T00:00:00Z,complete,Discount terms available and complete through report cutoff,2025-12-04T00:00:00Z
+invoices,2025-12-04T00:00:00Z,2025-12-04T00:00:00Z,2025-12-04T00:00:00Z,complete,Invoice feed complete through report cutoff,2025-12-04T00:00:00Z
+payment_events,2025-12-04T00:00:00Z,2025-12-01T00:00:00Z,2025-12-04T00:00:00Z,incomplete,Payment data completeness only reaches Dec 1 despite some later-arriving rows being present,2025-12-04T00:00:00Z
+subscription_terms,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,complete,Terms complete through report cutoff,2025-12-07T00:00:00Z
+obligations,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,complete,Schedule complete through report cutoff,2025-12-07T00:00:00Z
+discounts,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,complete,Discounts complete through report cutoff,2025-12-07T00:00:00Z
+invoices,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,complete,Invoices complete through report cutoff,2025-12-07T00:00:00Z
+payment_events,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,2025-12-07T00:00:00Z,complete,Payment feed caught up through Dec 7,2025-12-07T00:00:00Z

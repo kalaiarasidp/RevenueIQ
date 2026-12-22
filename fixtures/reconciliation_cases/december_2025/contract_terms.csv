@@ -1,0 +1,7 @@
+subscription_id,plan_id,price_paise,currency,valid_from,valid_to,source_event_id,event_type,occurred_at,received_at,ingestion_batch_id
+subscription_A,plan_A,100000,INR,2025-12-01,2026-01-01,terms_A_v1,terms_published,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_terms_20251201
+subscription_B,plan_B,80000,INR,2025-12-01,2026-01-01,terms_B_v1,terms_published,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_terms_20251201
+subscription_C,plan_C,60000,INR,2025-12-01,2026-01-01,terms_C_v1,terms_published,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_terms_20251201
+subscription_D,plan_D,50000,INR,2025-12-01,2026-01-01,terms_D_v1,terms_published,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_terms_20251201
+subscription_E,plan_E,50000,INR,2025-12-01,2026-01-01,terms_E_v1,terms_published,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_terms_20251201
+subscription_F,plan_F,30000,INR,2025-12-01,2026-01-01,terms_F_v1,terms_published,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_terms_20251201

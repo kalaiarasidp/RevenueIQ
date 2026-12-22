@@ -1,0 +1,7 @@
+obligation_id,subscription_id,billing_period_start,due_at,source_event_id,event_type,occurred_at,received_at,ingestion_batch_id
+obligation_A,subscription_A,2025-12-01,2025-12-01T00:00:00Z,schedule_A,scheduled,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_schedule_20251201
+obligation_B,subscription_B,2025-12-01,2025-12-01T00:00:00Z,schedule_B,scheduled,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_schedule_20251201
+obligation_C,subscription_C,2025-12-01,2025-12-01T00:00:00Z,schedule_C,scheduled,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_schedule_20251201
+obligation_D,subscription_D,2025-12-01,2025-12-01T00:00:00Z,schedule_D,scheduled,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_schedule_20251201
+obligation_E,subscription_E,2025-12-01,2025-12-01T00:00:00Z,schedule_E,scheduled,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_schedule_20251201
+obligation_F,subscription_F,2025-12-01,2025-12-01T00:00:00Z,schedule_F,scheduled,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_schedule_20251201

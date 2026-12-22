@@ -1,0 +1,44 @@
+version: 2
+sources:
+  - name: billing
+    schema: billing
+    tables:
+      - name: subscriptions
+      - name: invoice_lines
+      - name: invoice_credits
+      - name: obligations
+        columns:
+          - name: obligation_id
+            tests: [not_null, unique]
+      - name: invoices
+        columns:
+          - name: invoice_id
+            tests: [not_null, unique]
+          - name: obligation_id
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('billing', 'obligations')
+                    field: obligation_id
+      - name: payment_events
+        columns:
+          - name: source_event_id
+            tests: [not_null]
+          - name: event_type
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ['attempted', 'authorized', 'failed', 'settled', 'reversed', 'refunded']
+          - name: occurred_at
+            tests: [not_null]
+          - name: received_at
+            tests: [not_null]
+      - name: plan_price_versions
+      - name: subscription_history
+      - name: approved_credits
+      - name: discounts
+  - name: meta
+    schema: meta
+    tables:
+      - name: source_checkpoints
+      - name: ingestion_rejects

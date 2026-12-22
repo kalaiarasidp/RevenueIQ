@@ -1,0 +1,6 @@
+invoice_id,obligation_id,billing_period_start,total_paise,currency,source_event_id,event_type,occurred_at,received_at,ingestion_batch_id
+invoice_A,obligation_A,2025-12-01,100000,INR,invoice_A_issued,invoice_issued,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_invoices_20251201
+invoice_B,obligation_B,2025-12-01,70000,INR,invoice_B_issued,invoice_issued,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_invoices_20251201
+invoice_C,obligation_C,2025-12-01,60000,INR,invoice_C_issued,invoice_issued,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_invoices_20251201
+invoice_E,obligation_E,2025-12-01,40000,INR,invoice_E_issued,invoice_issued,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_invoices_20251201
+invoice_F,obligation_F,2025-12-01,30000,INR,invoice_F_issued,invoice_issued,2025-12-01T00:00:00Z,2025-12-01T00:00:00Z,batch_invoices_20251201
